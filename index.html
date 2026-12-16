@@ -37,7 +37,10 @@
     "AI 國際行銷繪圖"
   ],
   "url": "https://teach-sw.github.io/",
-  "image": "https://teach-sw.github.io/images/%E5%A4%A7%E9%A0%AD%E7%85%A7/%E8%AC%9B%E5%B8%ABCV%E7%85%A7%E7%89%87_20241016_%E7%B6%B2%E9%A0%81%E7%94%A8.jpg"
+  "image": "https://teach-sw.github.io/images/%E5%A4%A7%E9%A0%AD%E7%85%A7/%E8%AC%9B%E5%B8%ABCV%E7%85%A7%E7%89%87_20241016_%E7%B6%B2%E9%A0%81%E7%94%A8.jpg",
+  "sameAs": [
+    "https://www.linkedin.com/in/teach-sw"
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +55,8 @@
     --line: #E4E0D8;
     --primary: #2F5D62;
     --primary-soft: #E6EEEE;
+    --bar: #C3D6D6;
+    --bar-line: #A9C3C3;
     --accent: #C9824A;
     --accent-soft: #F6EADF;
     --radius: 14px;
@@ -103,7 +108,7 @@
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs { transition: background-color .2s, border-color .2s; }
-  .tabs.stuck { background: var(--primary-soft); border-bottom-color: #CFDCDC; }
+  .tabs.stuck { background: var(--bar); border-bottom-color: var(--bar-line); }
   .tabs a {
     flex: 0 0 auto; padding: 6px 14px; border-radius: 6px;
     background: var(--surface); color: var(--muted); text-decoration: none; font-size: .9rem;
@@ -216,9 +221,11 @@
   .page-foot {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); text-align: center; font-size: .85rem; color: var(--muted);
-    background: var(--primary-soft); border-top: 1px solid #CFDCDC;
+    background: var(--bar); border-top: 1px solid var(--bar-line); font-weight: 700;
   }
-  .page-foot a { font-weight: 500; margin-left: 6px; }
+  .page-foot a { font-weight: 700; margin-left: 6px; }
+  .page-foot .foot-li { margin-left: 10px; display: inline-flex; vertical-align: -4px; }
+  h2 .h2-link { margin-left: auto; display: flex; line-height: 0; }
 
   .hero .car { position: relative; overflow: hidden; aspect-ratio: 1 / 1; display: block; background: var(--primary-soft); }
   .car .sl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -275,7 +282,7 @@
   </nav>
 
   <section id="intro">
-    <h2>簡介</h2>
+    <h2>簡介<a class="h2-link" href="https://www.linkedin.com/in/teach-sw" target="_blank" rel="noopener" aria-label="LinkedIn 個人頁"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a></h2>
     <div class="card"><p>您好，我是蘇思文<br>目前在知識遊牧有限公司擔任專案經理<br>多項金融業大型數據專案以及政府數據分析專案<br>在政府機關 / 學術單位 / 企業組職授課<br> <br>擅長第一線教學對話<br>讓專業知識化為好懂的圖文形象 <span class="note">知識遊牧服務預計到 2026 年底</span></p></div>
   </section>
   <section id="teach">
@@ -453,9 +460,9 @@
   <section id="public">
     <h2>公開資訊</h2>
     <div class="pcards">
+<a class="pcard" href="https://www.youtube.com/watch?v=Tj-dyAap4fU" target="_blank" rel="noopener"><img class="pic thumb" src="images/公開資訊/991384a82f.jpg" alt="《Al市場研究與競品分析——從輿情蒐集到深度洞察》直播論壇" loading="lazy"><div class="what"><span class="org">台灣經貿網 ｜ YouTube</span><span class="ttl">《Al市場研究與競品分析——從輿情蒐集到深度洞察》直播論壇</span></div></a>
 <a class="pcard" href="https://www.instagram.com/p/DHid_lQKK3Q/" target="_blank" rel="noopener"><img class="pic thumb" src="images/公開資訊/9ff4bb3d06.jpg" alt="【第六堂社課 Table&amp;Chart | #YZUCC課程回顧 】" loading="lazy"><div class="what"><span class="org">元智大學管理顧問社 ｜ instagram</span><span class="ttl">【第六堂社課 Table&amp;Chart | #YZUCC課程回顧 】</span></div></a>
 <a class="pcard" href="https://oie.nccu.edu.tw/lecture/view/56" target="_blank" rel="noopener"><img class="pic thumb" src="images/公開資訊/70320ac99f.jpg" alt="創業營-Tableau 資料視覺化工作坊" loading="lazy"><div class="what"><span class="org">國立政治大學 ｜ Page</span><span class="ttl">創業營-Tableau 資料視覺化工作坊</span></div></a>
-<a class="pcard" href="https://www.youtube.com/watch?v=Tj-dyAap4fU" target="_blank" rel="noopener"><img class="pic thumb" src="images/公開資訊/991384a82f.jpg" alt="《Al市場研究與競品分析——從輿情蒐集到深度洞察》直播論壇" loading="lazy"><div class="what"><span class="org">台灣經貿網 ｜ YouTube</span><span class="ttl">《Al市場研究與競品分析——從輿情蒐集到深度洞察》直播論壇</span></div></a>
     </div>
   </section>
   <section id="career">
@@ -470,7 +477,7 @@
   </section>
 
 </main>
-<footer class="page-foot">課程邀約與合作洽詢<a href="mailto:polouodom@gmail.com">polouodom@gmail.com</a></footer>
+<footer class="page-foot">課程邀約與合作洽詢<a href="mailto:polouodom@gmail.com">polouodom@gmail.com</a><a class="foot-li" href="https://www.linkedin.com/in/teach-sw" target="_blank" rel="noopener" aria-label="LinkedIn 個人頁"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a></footer>
 <script>
   (function () {
     var nav = document.querySelector('.tabs');
