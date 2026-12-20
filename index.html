@@ -99,6 +99,15 @@
     background: var(--primary); color: #fff; text-decoration: none; font-weight: 500;
   }
   .btn:active { opacity: .85; }
+  button.btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
+  .toast {
+    position: fixed; left: 50%; top: 0; transform: translate(-50%, 6px); z-index: 50;
+    max-width: calc(100% - 40px); padding: 12px 20px; border-radius: 12px;
+    background: rgba(70, 70, 70, .72); color: #fff; font-size: .95rem; text-align: center;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .18); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 32px; }
   .stat { background: var(--surface); border-radius: var(--radius); padding: 16px 6px; text-align: center; }
@@ -219,6 +228,53 @@
   .pcard .org { font-size: .8rem; color: var(--primary); font-weight: 500; }
   .pcard .ttl { font-size: .95rem; line-height: 1.5; }
 
+  .hlgrid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  .hlgrid.n1 { grid-template-columns: 1fr; }
+  .hlgrid.n3 figure:first-child { grid-column: 1 / -1; }
+  .hlgrid a { display: block; }
+  .hlgrid .pic { aspect-ratio: auto; height: auto; }
+  .hlgrid figcaption .ttl { display: block; }
+  .morelink { text-align: right; margin-top: 4px; }
+  .morelink .go { display: inline-block; }
+
+  .h2-more {
+    margin-left: auto; padding: 3px 6px; border-radius: 6px; white-space: nowrap;
+    background: var(--primary-soft); border: 0; color: var(--primary);
+    font-size: .85rem; font-weight: 500; text-decoration: none;
+  }
+  .h2-more:active { opacity: .85; }
+  .h2-note { font-size: .8rem; font-weight: 400; color: var(--muted); letter-spacing: .04em; }
+  .news { position: relative; }
+  .nrow {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nrow::-webkit-scrollbar { display: none; }
+  .nitem {
+    flex: 0 0 min(340px, 85%); scroll-snap-align: start;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .nitem img { width: 100%; height: auto; display: block; }
+  .nitem .nbody { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+  .nitem time { font-size: .8rem; color: var(--muted); }
+  .nitem .ntext {
+    margin: 6px 0 0; font-size: .9rem; line-height: 1.7; white-space: pre-line;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden;
+  }
+  .nitem .go { align-self: flex-end; margin-top: auto; }
+  .nitem .ntext + .go { margin-top: 12px; }
+  .news .arr {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .92); color: var(--primary); font-size: 1.5rem; line-height: 1;
+    cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); padding: 0 0 3px;
+  }
+  .news .nprev { left: 4px; }
+  .news .nnext { right: 4px; }
+  .news .arr[disabled] { opacity: 0; pointer-events: none; }
+  .news .arr[hidden] { display: none; }
+
   .go {
     align-self: flex-end; margin-top: 10px; padding: 6px 14px; border-radius: 6px;
     background: var(--primary); color: #fff; text-decoration: none; font-size: .85rem; font-weight: 500;
@@ -248,6 +304,9 @@
 
   @media (min-width: 640px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
+    .hlgrid.n3 { grid-template-columns: repeat(3, 1fr); }
+    .hlgrid.n3 figure:first-child { grid-column: auto; }
+    .hlgrid.n1 { max-width: 480px; }
     .rgrid { grid-template-columns: repeat(2, 1fr); }
     .hero h1 { font-size: 2.4rem; }
     .hero .avatar { width: 100%; max-width: 520px; margin: 0 auto 8px; border-radius: var(--radius); }
@@ -275,7 +334,7 @@
 <li>AI 國際行銷繪圖</li>
       </ul>
     </div>
-    <a class="btn" href="mailto:polouodom@gmail.com">課程聯繫</a>
+    <button class="btn" type="button" id="copyMail" data-mail="polouodom@gmail.com">課程聯繫</button>
     <div class="stats">
       <div class="stat"><b>570+</b><span>教學時數</span></div>
       <div class="stat"><b>150+</b><span>教學場次</span></div>
@@ -286,6 +345,7 @@
   <nav class="tabs" aria-label="選單列">
     <a href="#intro" class="on">簡介</a>
     <a href="#teach">教學經歷</a>
+    <a href="https://teach-sw.github.io/highlights/">課程花絮</a>
     <a href="#project">專案經歷</a>
     <a href="#public">公開資訊</a>
     <a href="#career">學經歷</a>
@@ -456,6 +516,19 @@
 </div>
 
   </section>
+  <section id="highlights" hidden>
+    <h2>課程花絮<small class="h2-note">陸續更新中！</small></h2>
+    <div class="hlgrid" id="hlList"></div>
+    <div class="morelink"><a class="go" href="https://teach-sw.github.io/highlights/">看更多課程花絮 <span aria-hidden="true">→</span></a></div>
+  </section>
+  <section id="news" hidden>
+    <h2>近況更新<a class="h2-more" href="https://www.linkedin.com/in/teach-sw" target="_blank" rel="noopener">更多資訊在我的 LinkedIn <span aria-hidden="true">↗</span></a></h2>
+    <div class="news">
+      <button class="arr nprev" type="button" aria-label="上一則">‹</button>
+      <div class="nrow" id="newsRow"></div>
+      <button class="arr nnext" type="button" aria-label="下一則">›</button>
+    </div>
+  </section>
   <section id="project">
     <h2>專案經歷</h2>
     <ul class="tl card" style="padding:0">
@@ -489,19 +562,31 @@
   </section>
 
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="page-foot">課程邀約與合作洽詢<a href="mailto:polouodom@gmail.com">polouodom@gmail.com</a><a class="foot-li" href="https://www.linkedin.com/in/teach-sw" target="_blank" rel="noopener" aria-label="LinkedIn 個人頁"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><text x="12" y="17" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff">in</text></svg></a></footer>
 <script>
   (function () {
     var nav = document.querySelector('.tabs');
     var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
-    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var pairs = [];
+    links.forEach(function (a, i) {
+      var h = a.getAttribute('href');
+      if (h.charAt(0) === '#') { pairs.push([document.querySelector(h), i]); }
+      else if (h === 'https://teach-sw.github.io/highlights/') {
+        pairs.push([document.getElementById('highlights'), i]);
+        pairs.push([document.getElementById('news'), i]);
+      }
+    });
+    pairs = pairs.filter(function (p) { return p[0]; });
     var current = -1;
     function update() {
       nav.classList.toggle('stuck', nav.getBoundingClientRect().top <= 0 && window.scrollY > 0);
       var line = nav.getBoundingClientRect().bottom + 12;
       var idx = 0;
-      secs.forEach(function (sec, i) { if (sec.getBoundingClientRect().top <= line) idx = i; });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) idx = secs.length - 1;
+      pairs.forEach(function (p) { if (!p[0].hidden && p[0].getBoundingClientRect().top <= line) idx = p[1]; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2 && pairs.length) {
+        idx = pairs[pairs.length - 1][1];
+      }
       if (idx === current) return;
       current = idx;
       links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
@@ -566,6 +651,123 @@
       x0 = null;
     });
     go(0);
+  })();
+  (function () {
+    var btn = document.getElementById('copyMail'), toast = document.getElementById('toast');
+    if (!btn) return;
+    var timer = null;
+    function show(msg) {
+      toast.textContent = msg;
+      var r = btn.getBoundingClientRect();
+      toast.style.left = (r.left + r.width / 2) + 'px';
+      toast.style.top = Math.max(8, r.top - toast.offsetHeight - 10) + 'px';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 2500);
+    }
+    function fallback(text) {
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(t);
+      return ok;
+    }
+    btn.addEventListener('click', function () {
+      var mail = btn.getAttribute('data-mail');
+      var done = function () { show('已複製 email "' + mail + '"'); };
+      var fail = function () { show(fallback(mail) ? '已複製 email "' + mail + '"' : 'email：' + mail); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).then(done, fail);
+      else fail();
+    });
+  })();
+  (function () {
+    var HL = 'https://teach-sw.github.io/highlights/';
+    if (!window.fetch) return;
+    fetch(HL + 'posts.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var posts = ((d && d.posts) || []).slice().sort(function (a, b) {
+          return String(b.post_date || '').localeCompare(String(a.post_date || ''));
+        });
+        var courses = posts.filter(function (p) { return p.type === '課程' && p.image; }).sort(function (a, b) {
+          return String(b.event_date || b.post_date || '').localeCompare(String(a.event_date || a.post_date || ''));
+        });
+        try { showHighlights(courses.slice(0, 3)); } catch (err) {}
+        try { showNews(posts.slice(0, 3)); } catch (err) {}
+      })
+      .catch(function () {});
+
+    function showHighlights(list) {
+      if (!list.length) return;
+      var box = document.getElementById('hlList');
+      box.className = 'hlgrid n' + list.length;
+      list.forEach(function (p) {
+        var fig = document.createElement('figure');
+        var a = document.createElement('a');
+        a.href = HL;
+        var img = document.createElement('img');
+        img.className = 'pic'; img.loading = 'lazy';
+        img.src = HL + p.image; img.alt = p.title || '課程花絮';
+        a.appendChild(img);
+        var cap = document.createElement('figcaption');
+        cap.textContent = [p.event_date, p.org].filter(Boolean).join('｜');
+        if (p.title) {
+          var t = document.createElement('span');
+          t.className = 'ttl'; t.textContent = '〈' + p.title + '〉';
+          cap.appendChild(t);
+        }
+        fig.appendChild(a); fig.appendChild(cap);
+        box.appendChild(fig);
+      });
+      document.getElementById('highlights').hidden = false;
+    }
+
+    function showNews(list) {
+      if (!list.length) return;
+      var row = document.getElementById('newsRow');
+      list.forEach(function (p) {
+        var item = document.createElement('article');
+        item.className = 'nitem';
+        if (p.image) {
+          var img = document.createElement('img');
+          img.loading = 'lazy'; img.src = HL + p.image; img.alt = p.title || 'LinkedIn 貼文照片';
+          item.appendChild(img);
+        }
+        var body = document.createElement('div');
+        body.className = 'nbody';
+        if (p.post_date) {
+          var t = document.createElement('time');
+          t.textContent = p.post_date; t.dateTime = p.post_date;
+          body.appendChild(t);
+        }
+        var txt = document.createElement('p');
+        txt.className = 'ntext';
+        txt.textContent = String(p.text || p.title || '').trim();
+        body.appendChild(txt);
+        var a = document.createElement('a');
+        a.className = 'go'; a.target = '_blank'; a.rel = 'noopener';
+        a.href = p.url || 'https://www.linkedin.com/in/teach-sw';
+        a.textContent = '在 LinkedIn 看全文 ↗';
+        body.appendChild(a);
+        item.appendChild(body);
+        row.appendChild(item);
+      });
+      document.getElementById('news').hidden = false;
+      var prev = document.querySelector('.news .nprev'), next = document.querySelector('.news .nnext');
+      if (list.length < 2) { prev.hidden = true; next.hidden = true; return; }
+      function step() { var it = row.querySelector('.nitem'); return it.offsetWidth + 14; }
+      function edge() {
+        prev.disabled = row.scrollLeft <= 2;
+        next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+      }
+      prev.addEventListener('click', function () { row.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      next.addEventListener('click', function () { row.scrollBy({ left: step(), behavior: 'smooth' }); });
+      row.addEventListener('scroll', edge, { passive: true });
+      window.addEventListener('resize', edge);
+      edge();
+    }
   })();
 </script>
 </body>
