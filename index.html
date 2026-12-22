@@ -184,6 +184,12 @@
   .when { flex: 0 0 3.6em; color: var(--accent); font-weight: 500; font-size: .9rem; padding-top: 2px; }
   .what { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .what .org { font-size: .85rem; color: var(--primary); font-weight: 500; }
+  .hbox { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: var(--primary-soft); }
+  .hlist { display: grid; gap: 10px; }
+  .hlist li { display: flex; gap: 14px; align-items: center; min-width: 0; padding: 12px 16px; background: var(--surface); border-radius: var(--radius); }
+  .hlist .org { font-size: .85rem; color: var(--primary); font-weight: 500; }
+  .hlist .lg { flex: 0 0 96px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .hlist .lg img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
   .tag { align-self: flex-start; margin-top: 4px; font-size: .75rem; background: var(--accent-soft); color: #8C5426; padding: 1px 10px; border-radius: 999px; }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -228,6 +234,29 @@
   .pcard .org { font-size: .8rem; color: var(--primary); font-weight: 500; }
   .pcard .ttl { font-size: .95rem; line-height: 1.5; }
 
+  .hlslide { max-width: 480px; margin: 0 auto; }
+  .hlslide figure { margin: 0; }
+  .hlview { position: relative; }
+  .hlrow {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 10px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; align-items: flex-start;
+  }
+  .hlrow::-webkit-scrollbar { display: none; }
+  .hlrow a { flex: 0 0 100%; scroll-snap-align: start; display: block; }
+  .hlrow .pic { aspect-ratio: auto; height: auto; border-radius: 0; }
+  .hlview .arr {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .92); color: var(--primary); font-size: 1.5rem; line-height: 1;
+    cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); padding: 0 0 3px;
+  }
+  .hlview .hprev { left: 8px; }
+  .hlview .hnext { right: 8px; }
+  .hlview .arr[disabled] { opacity: 0; pointer-events: none; }
+  .hldots { display: flex; justify-content: center; gap: 8px; margin: 10px 0 2px; }
+  .hldots button { width: 9px; height: 9px; border-radius: 5px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: all .3s; }
+  .hldots button.on { background: var(--accent); width: 22px; }
+  .hlslide figcaption .ttl { display: block; }
   .hlgrid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
   .hlgrid.n1 { grid-template-columns: 1fr; }
   .hlgrid.n3 figure:first-child { grid-column: 1 / -1; }
@@ -356,169 +385,21 @@
     <div class="card"><p>您好，我是蘇思文<br>目前在知識遊牧有限公司擔任專案經理<br>多項金融業大型數據專案以及政府數據分析專案<br>在政府機關 / 學術單位 / 企業組職授課<br> <br>擅長第一線教學對話<br>讓專業知識化為好懂的圖文形象 <span class="note">知識遊牧服務預計到 2026 年底</span></p></div>
   </section>
   <section id="teach">
-    <h2>教學經歷</h2>
-<div class="tfilter" role="group" aria-label="教學經歷篩選"><button type="button" data-cat="企業法人">企業法人</button><button type="button" data-cat="學術單位">學術單位</button><button type="button" data-cat="公家機關">公家機關</button><button type="button" data-cat="全部">全部</button></div>
-<div class="tbox">
-<details class="year" open>
-  <summary><span class="y">2026</span></summary>
-  <ul class="tl">
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">財團法人台北基督教女青年會</span><span class="ttl">用 AI 把可能變更多</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">AI Vibe Coding 入門 - 職場商業分析自動化</span></div></li>
-<li data-cat="公家機關"><span class="when">12 月</span><div class="what"><span class="org">桃園市政府都市發展局</span><span class="ttl">AI 工具教育訓練</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">緯育Tibame</span><span class="ttl">AI數據分析的第一堂課</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">金融數位轉型WORKSHOP-AI數據呈現：從分析到簡報實作班</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">外貿協會培訓中心台南校區</span><span class="ttl">AI 視覺實戰工作流</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">ChatGPT 提升職場生產力工作坊-進階班</span></div></li>
-<li data-cat="學術單位"><span class="when">11 月</span><div class="what"><span class="org">台大計算機與資料中心</span><span class="ttl">AI 智慧數據分析實戰：高效掌握生成式 AI 洞察應用</span></div></li>
-<li data-cat="公家機關"><span class="when">11 月</span><div class="what"><span class="org">國科會｜科技包容</span><span class="ttl">從經驗到證據：AI 數據分析找出公民組織資料關鍵</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">數據分析新捷徑：AI 領航＋Tableau 視覺化實作全攻略</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">外貿協會培訓中心台南校區</span><span class="ttl">GenAI 職場生產力應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">新創企業發展學院</span><span class="ttl">AI自動化數據工作流：打造不加班的Excel數據分析術</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">第一金控</span><span class="ttl">AI 職場文書應用</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">永信社會福利基金會</span><span class="ttl">AI 職場文書應用</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">AI Vibe Coding 入門 - 職場商業分析自動化</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">GenAI x Excel VBA入門：職場Excel工作流自動化實戰</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">新展教育</span><span class="ttl">GenAI 職場生產力應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">ChatGPT 提升職場生產力工作坊-進階班</span></div></li>
-<li data-cat="公家機關"><span class="when">9 月</span><div class="what"><span class="org">桃園市政府都市發展局</span><span class="ttl">AI 工具教育訓練</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">外貿協會培訓中心台北校區</span><span class="ttl">Al 市場研究與競品分析—從輿情蒐集到深度洞察</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">第一金控</span><span class="ttl">AI 職場文書應用</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">上海商業儲蓄銀行</span><span class="ttl">AI 職場生產力應用</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">富邦人壽</span><span class="ttl">數據洞察與視覺化</span></div></li>
-<li data-cat="學術單位"><span class="when">9 月</span><div class="what"><span class="org">輔大加速器</span><span class="ttl">新創公司必學的 AI 高效工作術</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">外貿協會培訓中心桃園校區</span><span class="ttl">AI 全球市場洞察與在地化決策 Agent：從輿情分析到精準行銷切角</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">工業技術研究院</span><span class="ttl">AI 需求洞察預測：數據分析與Tableau視覺化應用</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">外貿協會培訓中心台北校區</span><span class="ttl">AI 全球市場洞察與在地化決策 Agent：從輿情分析到精準行銷切角</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">國泰產險</span><span class="ttl">ChatGPT / AI × Excel 數據分析協作實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">怡和國際</span><span class="ttl">生成式AI x 職場生產力基礎工具應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">緯育Tibame</span><span class="ttl">讓上班族秒懂的 AI 數據分析術</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">新展教育</span><span class="ttl">GenAI 職場生產力應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">開圓講堂</span><span class="ttl">GenAI 職場生產力應用</span></div></li>
-<li data-cat="公家機關"><span class="when">7 月</span><div class="what"><span class="org">臺北市西區輔具中心</span><span class="ttl">GenAI 職場生產力應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">東聯化學</span><span class="ttl">AI x Excel 應用進階班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">外貿協會培訓中心桃園校區</span><span class="ttl">數據分析力！AI x Excel 資料分析實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">6 月</span><div class="what"><span class="org">中華民國農訓協會</span><span class="ttl">生成式 AI 行銷實戰班（台東）</span></div></li>
-<li data-cat="企業法人"><span class="when">6 月</span><div class="what"><span class="org">中華民國農訓協會</span><span class="ttl">生成式 AI 行銷實戰班（台北）</span></div></li>
-<li data-cat="公家機關"><span class="when">6 月</span><div class="what"><span class="org">臺中市政府消防局</span><span class="ttl">GenAI 職場工具應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">臺灣促參顧問</span><span class="ttl">GenAI 職場生產力應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">紡織所</span><span class="ttl">用 Prompt 驅動EXCEL，簡化繁瑣工作並加速數據分析</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">AI 輔助 Excel 資料分析與商業圖表溝通</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">國立臺灣大學</span><span class="ttl">數據分析決策社</span><span class="tag">社課講師</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">迷客夏</span><span class="ttl">GenAI 職場生產力應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">GenAI x Excel VBA 入門-職場 Excel 工作流自動化實戰</span></div></li>
-<li data-cat="企業法人"><span class="when">4 月</span><div class="what"><span class="org">新展教育</span><span class="ttl">GenAI 職場生產力應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">4 月</span><div class="what"><span class="org">緯育Tibame</span><span class="ttl">AI 數據分析 - 入門解析</span></div></li>
-<li data-cat="學術單位"><span class="when">4 月</span><div class="what"><span class="org">國立中興大學</span><span class="ttl">Tableau 視覺化基礎班</span></div></li>
-<li data-cat="學術單位"><span class="when">4 月</span><div class="what"><span class="org">臺北市立大學</span><span class="ttl">Tableau 初階工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">4 月</span><div class="what"><span class="org">外貿協會培訓中心桃園校區</span><span class="ttl">AI x Excel 資料分析實戰班</span></div></li>
-<li data-cat="學術單位"><span class="when">4 月</span><div class="what"><span class="org">國立陽明交通大學</span><span class="ttl">Tableau 工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">4 月</span><div class="what"><span class="org">永信旅行社</span><span class="ttl">GenAI 職場生產力工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">3 月</span><div class="what"><span class="org">財團法人塑膠工業技術發展中心</span><span class="ttl">Tableau 商業數據視覺化基礎班</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">國立臺北科技大學圖書館</span><span class="ttl">GenAI x Excel 數據分析視覺化，打造高效職場產出與深度學習力</span></div></li>
-<li data-cat="企業法人"><span class="when">3 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">資料視覺化與數據簡報設計</span></div></li>
-<li data-cat="企業法人"><span class="when">3 月</span><div class="what"><span class="org">中華民國農訓協會</span><span class="ttl">GenAI 商業圖表製作與視覺化分析</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">新北地理學科中心</span><span class="ttl">大數據地圖與地理空間資料視覺化設計</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">新北地理學科中心</span><span class="ttl">大數據時代超吸睛視覺化工具與技術</span></div></li>
-<li data-cat="企業法人"><span class="when">2 月</span><div class="what"><span class="org">HP</span><span class="ttl">Data Visualization-資料視覺化與商業圖表設計</span></div></li>
-<li data-cat="企業法人"><span class="when">2 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">Excel 資料分析與 AI 溝通實作</span></div></li>
-<li data-cat="企業法人"><span class="when">2 月</span><div class="what"><span class="org">中華民國農訓協會</span><span class="ttl">GenAI 商業圖表製作與視覺化分析</span></div></li>
-<li data-cat="企業法人"><span class="when">1 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">ChatGPT提升職場生產力工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">1 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">大數據分析與視覺化結合 Tableau 實作</span></div></li>
-<li data-cat="企業法人"><span class="when">1 月</span><div class="what"><span class="org">中華民國農訓協會</span><span class="ttl">GenAI 商業圖表製作與視覺化分析</span></div></li>
-  </ul>
-</details>
-<details class="year">
-  <summary><span class="y">2025</span></summary>
-  <ul class="tl">
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">國泰金控</span><span class="ttl">AI 工具生產力應用工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">Excel 資料分析與 AI 溝通實作</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">緯育Tibame</span><span class="ttl">讓上班族秒懂的 AI 數據分析術</span></div></li>
-<li data-cat="公家機關"><span class="when">12 月</span><div class="what"><span class="org">桃園就業服務處</span><span class="ttl">運用生成式 AI 結合數據分析與應用</span></div></li>
-<li data-cat="企業法人"><span class="when">12 月</span><div class="what"><span class="org">海悅國際開發</span><span class="ttl">ChatGPT/AI 職場生產力實戰工作坊</span></div></li>
-<li data-cat="學術單位"><span class="when">12 月</span><div class="what"><span class="org">北醫AIM人工智慧醫學組織</span><span class="ttl">生成式 AI 醫學簡報工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">外貿協會培訓中心桃園校區</span><span class="ttl">AI x Excel 資料分析實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">財團法人中衛發展中心</span><span class="ttl">GenAI 職場數據分析實戰</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">視覺說故事：過目不忘的簡報設計關鍵</span></div></li>
-<li data-cat="企業法人"><span class="when">11 月</span><div class="what"><span class="org">財團法人中衛發展中心</span><span class="ttl">ChatGPT 職場生產力應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 進階應用</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">國泰世華-通路營運部</span><span class="ttl">AI+數據分析</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">臺灣金融研訓院</span><span class="ttl">ChatGPT提升職場生產力工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">財團法人台北基督教女青年會</span><span class="ttl">數位女力養成－掌握 AI 引領轉型</span></div></li>
-<li data-cat="學術單位"><span class="when">10 月</span><div class="what"><span class="org">致理科技大學</span><span class="ttl">GenAI 資料分析與視覺化應用</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">財團法人中衛發展中心</span><span class="ttl">生成式 AI 對話入門與職場應用</span></div></li>
-<li data-cat="學術單位"><span class="when">10 月</span><div class="what"><span class="org">銘傳大學</span><span class="ttl">生成式 AI 提問與應用</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">友信醫療集團</span><span class="ttl">GenAI x Excel 數據分析實作班</span></div></li>
-<li data-cat="學術單位"><span class="when">9 月</span><div class="what"><span class="org">國立清華大學</span><span class="ttl">如何利用 AI 增進生產力</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 基礎應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">工業技術研究院綠能所</span><span class="ttl">利用 AI / ChatGPT提升工作效能</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">外貿協會培訓中心台北校區</span><span class="ttl">ChatGPT 進階應用班－影音x行銷</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 進階應用</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">友信醫療集團</span><span class="ttl">ChatGPT 職場應用入門</span></div></li>
-<li data-cat="公家機關"><span class="when">9 月</span><div class="what"><span class="org">臺中青年職涯發展中心</span><span class="ttl">數據思維入門：打造職場核心競爭力</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 基礎應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">工業技術研究院</span><span class="ttl">生成式 AI 工具入門應用班</span></div></li>
-<li data-cat="學術單位"><span class="when">8 月</span><div class="what"><span class="org">國立師範大學</span><span class="ttl">高階經理人企碩 EMBA－Tableau 及 AI 應用</span></div></li>
-<li data-cat="企業法人"><span class="when">8 月</span><div class="what"><span class="org">台灣科學園區科學工業同業公會</span><span class="ttl">生成式 AI 提問與應用</span></div></li>
-<li data-cat="公家機關"><span class="when">8 月</span><div class="what"><span class="org">環境部</span><span class="ttl">AI 工具於辦公室流程上的應用</span></div></li>
-<li data-cat="公家機關"><span class="when">7 月</span><div class="what"><span class="org">北市就業服務處</span><span class="ttl">ChatGPT 職場生產力 AI 工具</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">中華軟體協會</span><span class="ttl">企業人資 AI 工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 基礎應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">UDN 聯合線上</span><span class="ttl">Excel x AI 職場數據分析自動化課程</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">工業技術研究院</span><span class="ttl">生成式 AI 工具入門應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">7 月</span><div class="what"><span class="org">協鈦科技</span><span class="ttl">ChatGPT x AI 工具應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">6 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 基礎應用班</span></div></li>
-<li data-cat="公家機關"><span class="when">6 月</span><div class="what"><span class="org">臺中市農業局</span><span class="ttl">生成式 AI 公務應用</span></div></li>
-<li data-cat="公家機關"><span class="when">6 月</span><div class="what"><span class="org">臺北青年職涯發展中心</span><span class="ttl">AI-ChatGPT 的工作應用</span></div></li>
-<li data-cat="公家機關"><span class="when">6 月</span><div class="what"><span class="org">新北青年局</span><span class="ttl">Tableau 初階工作坊</span></div></li>
-<li data-cat="學術單位"><span class="when">6 月</span><div class="what"><span class="org">輔仁大學</span><span class="ttl">Excel x ChatGPT 數據分析應用</span></div></li>
-<li data-cat="學術單位"><span class="when">6 月</span><div class="what"><span class="org">輔仁大學</span><span class="ttl">生成式 AI 指令技巧</span></div></li>
-<li data-cat="公家機關"><span class="when">6 月</span><div class="what"><span class="org">臺中市政府消防局</span><span class="ttl">AI 工具應用實戰工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">義联集團</span><span class="ttl">ChatGPT 基礎應用班</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">新光醫院</span><span class="ttl">ChatGPT 職場生產力 AI 工具應用</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">國立中央大學</span><span class="ttl">Tableau 公開資料集小組實戰</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">國立中央大學</span><span class="ttl">Tableau 商務圖表分析與實作</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">銘傳大學傳播學院</span><span class="ttl">AI x 資料視覺化</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="org">鐵道技術中心</span><span class="ttl">AI 工具應用實戰班</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">新北地理學科中心</span><span class="ttl">Tableau 進階工作坊</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">國立陽明交通大學</span><span class="ttl">Tableau 工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">5 月</span><div class="what"><span class="ttl">《棒球，數據。一局上半的0與1》數據視覺化專題講座</span></div></li>
-<li data-cat="學術單位"><span class="when">5 月</span><div class="what"><span class="org">國立中興大學</span><span class="ttl">Tableau 初階工作坊</span></div></li>
-<li data-cat="學術單位"><span class="when">4 月</span><div class="what"><span class="org">國立臺北科技大學</span><span class="ttl">AI 科技工具提升學習效率與職場生產力</span></div></li>
-<li data-cat="企業法人"><span class="when">4 月</span><div class="what"><span class="org">經貿培訓所</span><span class="ttl">生成式AI-ChatGPT基礎概念及智慧辦公應用</span></div></li>
-<li data-cat="學術單位"><span class="when">4 月</span><div class="what"><span class="org">東海大學</span><span class="ttl">ChatGPT / AI x 數據分析與視覺化協作工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">3 月</span><div class="what"><span class="org">統一證券</span><span class="ttl">AI 輔助分析與程式工作(基礎班)</span><span class="tag">助理教學</span></div></li>
-<li data-cat="公家機關"><span class="when">3 月</span><div class="what"><span class="org">勞動力發展署｜雲嘉南分署</span><span class="ttl">職場生產力 AI 工具應用班</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">國立臺灣科技大學</span><span class="ttl">生成式 AI 提問與應用</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">元智大學｜管理顧問社</span><span class="ttl">數據故事&amp;資料視覺化</span></div></li>
-<li data-cat="學術單位"><span class="when">3 月</span><div class="what"><span class="org">國防大學</span><span class="ttl">Tableau 大數據地理視覺化工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">3 月</span><div class="what"><span class="org">外貿協會培訓中心台北校區</span><span class="ttl">ChatGPT 職場生產力 AI 工具應用實戰班</span></div></li>
-<li data-cat="公家機關"><span class="when">2 月</span><div class="what"><span class="org">台北市立圖書館</span><span class="ttl">ChatGPT x AI 工具應用實戰班</span></div></li>
-<li data-cat="學術單位"><span class="when">2 月</span><div class="what"><span class="org">FinxUni 全臺大專院校金融社團整合平臺</span><span class="ttl">Tableau 工作坊</span></div></li>
-<li data-cat="企業法人"><span class="when">全年度</span><div class="what"><span class="org">統一綜合證券</span><span class="ttl">企業內訓</span><span class="tag">助理教學</span></div></li>
-  </ul>
-</details>
-<details class="year">
-  <summary><span class="y">2024</span></summary>
-  <ul class="tl">
-<li data-cat="學術單位"><span class="when">12 月</span><div class="what"><span class="org">國立成功大學</span><span class="ttl">AI x 資料視覺化工作坊</span></div></li>
-<li data-cat="學術單位"><span class="when">12 月</span><div class="what"><span class="org">國立陽明交通大學</span><span class="ttl">Tableau 工作坊</span></div></li>
-<li data-cat="公家機關"><span class="when">11 月</span><div class="what"><span class="org">交通部高速公路局</span><span class="ttl">ChatGPT 職場生產力 AI 工具應用實戰班</span></div></li>
-<li data-cat="企業法人"><span class="when">10 月</span><div class="what"><span class="org">太毅國際</span><span class="ttl">ChatGPT 輔助數據分析</span><span class="tag">助理教學</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">台灣企銀 x 臺灣金融研訓院</span><span class="ttl">Tableau 商業分析實作工作坊</span><span class="tag">助理教學</span></div></li>
-<li data-cat="學術單位"><span class="when">9 月</span><div class="what"><span class="org">國立政治大學</span><span class="ttl">星創盃 Tableau 資料視覺化</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">104人資市集</span><span class="ttl">ChatGPT 職場生產力 AI 工具應用實戰班</span><span class="tag">助理教學</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">軒郁國際</span><span class="ttl">進階AI工具應用實戰班</span><span class="tag">助理教學</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">中租迪和</span><span class="ttl">Tableau 商業分析實作</span><span class="tag">助理教學</span></div></li>
-<li data-cat="企業法人"><span class="when">9 月</span><div class="what"><span class="org">大潤發</span><span class="ttl">AI 工具輔助簡報 &amp; 內容製作</span><span class="tag">助理教學</span></div></li>
-<li data-cat="企業法人"><span class="when">全年度</span><div class="what"><span class="org">統一綜合證券</span><span class="ttl">企業內訓</span><span class="tag">助理教學</span></div></li>
-  </ul>
-</details>
-</div>
+    <h2>教學經歷<small class="h2-note">精選✨</small><a class="h2-more" href="teaching/">完整教學經歷 <span aria-hidden="true">↗</span></a></h2>
+<div class="hbox"><ul class="hlist">
+<li><span class="lg"><img src="images/單位logo/第一金控.svg" alt="第一金控 logo" loading="lazy"></span><div class="what"><span class="org">第一金控</span><span class="ttl">AI 職場文書應用</span></div></li>
+<li><span class="lg"><img src="images/單位logo/HP.svg" alt="HP logo" loading="lazy"></span><div class="what"><span class="org">HP</span><span class="ttl">Data Visualization-資料視覺化與商業圖表設計</span></div></li>
+<li><span class="lg"><img src="images/單位logo/上海商業儲蓄銀行.svg" alt="上海商業儲蓄銀行 logo" loading="lazy"></span><div class="what"><span class="org">上海商業儲蓄銀行</span><span class="ttl">AI 職場生產力應用</span></div></li>
+<li><span class="lg"><img src="images/單位logo/富邦人壽.svg" alt="富邦人壽 logo" loading="lazy"></span><div class="what"><span class="org">富邦人壽</span><span class="ttl">數據洞察與視覺化</span></div></li>
+<li><span class="lg"><img src="images/單位logo/國泰產險.svg" alt="國泰產險 logo" loading="lazy"></span><div class="what"><span class="org">國泰產險</span><span class="ttl">ChatGPT / AI × Excel 數據分析協作實戰班</span></div></li>
+<li><span class="lg"><img src="images/單位logo/東聯化學.png" alt="東聯化學 logo" loading="lazy"></span><div class="what"><span class="org">東聯化學</span><span class="ttl">AI x Excel 應用進階班</span></div></li>
+<li><span class="lg"><img src="images/單位logo/緯育Tibame.svg" alt="緯育Tibame logo" loading="lazy"></span><div class="what"><span class="org">緯育Tibame</span><span class="ttl">AI數據分析的第一堂課</span></div></li>
+</ul></div>
 
   </section>
   <section id="highlights" hidden>
     <h2>課程花絮<small class="h2-note">陸續更新中！</small></h2>
-    <div class="hlgrid" id="hlList"></div>
+    <div class="hlslide" id="hlList"></div>
     <div class="morelink"><a class="go" href="https://teach-sw.github.io/highlights/">看更多課程花絮 <span aria-hidden="true">→</span></a></div>
   </section>
   <section id="news" hidden>
@@ -694,33 +575,68 @@
         var courses = posts.filter(function (p) { return p.type === '課程' && p.image; }).sort(function (a, b) {
           return String(b.event_date || b.post_date || '').localeCompare(String(a.event_date || a.post_date || ''));
         });
-        try { showHighlights(courses.slice(0, 3)); } catch (err) {}
+        try { showHighlights(courses.slice(0, 1)); } catch (err) {}
         try { showNews(posts.slice(0, 3)); } catch (err) {}
       })
       .catch(function () {});
 
     function showHighlights(list) {
       if (!list.length) return;
+      var p = list[0];
+      var pics = (p.images && p.images.length) ? p.images : [p.image];
       var box = document.getElementById('hlList');
-      box.className = 'hlgrid n' + list.length;
-      list.forEach(function (p) {
-        var fig = document.createElement('figure');
+      var fig = document.createElement('figure');
+      var view = document.createElement('div');
+      view.className = 'hlview';
+      var row = document.createElement('div');
+      row.className = 'hlrow';
+      pics.forEach(function (src, k) {
         var a = document.createElement('a');
         a.href = HL;
         var img = document.createElement('img');
-        img.className = 'pic'; img.loading = 'lazy';
-        img.src = HL + p.image; img.alt = p.title || '課程花絮';
-        a.appendChild(img);
-        var cap = document.createElement('figcaption');
-        cap.textContent = [p.event_date, p.org].filter(Boolean).join('｜');
-        if (p.title) {
-          var t = document.createElement('span');
-          t.className = 'ttl'; t.textContent = '〈' + p.title + '〉';
-          cap.appendChild(t);
-        }
-        fig.appendChild(a); fig.appendChild(cap);
-        box.appendChild(fig);
+        img.className = 'pic'; img.loading = k ? 'lazy' : 'eager';
+        img.src = HL + src; img.alt = (p.title || '課程花絮') + ' 照片 ' + (k + 1);
+        a.appendChild(img); row.appendChild(a);
       });
+      view.appendChild(row);
+      fig.appendChild(view);
+      if (pics.length > 1) {
+        var prev = document.createElement('button'), next = document.createElement('button');
+        prev.type = next.type = 'button';
+        prev.className = 'arr hprev'; next.className = 'arr hnext';
+        prev.setAttribute('aria-label', '上一張'); next.setAttribute('aria-label', '下一張');
+        prev.textContent = '‹'; next.textContent = '›';
+        view.appendChild(prev); view.appendChild(next);
+        var dots = document.createElement('div');
+        dots.className = 'hldots';
+        pics.forEach(function (_, k) {
+          var d = document.createElement('button');
+          d.type = 'button'; d.setAttribute('aria-label', '第 ' + (k + 1) + ' 張');
+          d.addEventListener('click', function () { go(k); });
+          dots.appendChild(d);
+        });
+        fig.appendChild(dots);
+        var cur = function () { return Math.round(row.scrollLeft / (row.clientWidth || 1)); };
+        var go = function (k) { row.scrollTo({ left: k * row.clientWidth, behavior: 'smooth' }); };
+        var mark = function () {
+          var i = cur();
+          Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+        };
+        prev.addEventListener('click', function () { go((cur() - 1 + pics.length) % pics.length); });
+        next.addEventListener('click', function () { go((cur() + 1) % pics.length); });
+        row.addEventListener('scroll', mark, { passive: true });
+        window.addEventListener('resize', mark);
+        mark();
+      }
+      var cap = document.createElement('figcaption');
+      cap.textContent = [p.event_date, p.org].filter(Boolean).join('｜');
+      if (p.title) {
+        var t = document.createElement('span');
+        t.className = 'ttl'; t.textContent = '〈' + p.title + '〉';
+        cap.appendChild(t);
+      }
+      fig.appendChild(cap);
+      box.appendChild(fig);
       document.getElementById('highlights').hidden = false;
     }
 
