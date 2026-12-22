@@ -564,6 +564,20 @@
     });
   })();
   (function () {
+    var h = location.hash;
+    if (!h || h.length < 2 || !window.ResizeObserver) return;
+    var target = document.getElementById(decodeURIComponent(h.slice(1)));
+    if (!target) return;
+    var stop = false;
+    var quit = function () { stop = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+      window.addEventListener(ev, quit, { passive: true, once: true });
+    });
+    var ro = new ResizeObserver(function () { if (!stop) target.scrollIntoView(); });
+    ro.observe(document.body);
+    setTimeout(function () { stop = true; ro.disconnect(); }, 4000);
+  })();
+  (function () {
     var HL = 'https://teach-sw.github.io/highlights/';
     if (!window.fetch) return;
     fetch(HL + 'posts.json', { cache: 'no-cache' })
