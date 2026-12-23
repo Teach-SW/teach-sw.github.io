@@ -155,6 +155,10 @@
   .list li { background: var(--surface); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; display: flex; flex-direction: column; }
   .org { font-weight: 700; }
   .list .org { font-size: .85rem; color: var(--primary); font-weight: 500; }
+  .list.career li { flex-direction: row; align-items: center; gap: 14px; }
+  .list.career .what { display: flex; flex-direction: column; min-width: 0; }
+  .list.career .lg { flex: 0 0 96px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .list.career .lg img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
 
   .tfilter { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .tfilter::-webkit-scrollbar { display: none; }
@@ -433,12 +437,12 @@
   </section>
   <section id="career">
     <h2>學經歷</h2>
-    <ul class="list">
-<li><span class="org">知識遊牧有限公司</span><span class="ttl">擔任專案經理</span></li>
-<li><span class="org">銘威國際企業股份有限公司</span><span class="ttl">擔任專案助理</span></li>
-<li><span class="org">卡米爾股份有限公司</span><span class="ttl">擔任職人專案助理</span></li>
-<li><span class="org">安心食品服務股份有限公司</span><span class="ttl">擔任店副理</span></li>
-<li><span class="org">私立淡江大學</span><span class="ttl">國際企業系畢業</span></li>
+    <ul class="list career">
+<li><span class="lg"><img src="images/單位logo/知識遊牧有限公司.png" alt="知識遊牧有限公司 logo" loading="lazy"></span><div class="what"><span class="org">知識遊牧有限公司</span><span class="ttl">擔任專案經理</span></div></li>
+<li><span class="lg"><img src="images/單位logo/銘威國際企業股份有限公司.gif" alt="銘威國際企業股份有限公司 logo" loading="lazy"></span><div class="what"><span class="org">銘威國際企業股份有限公司</span><span class="ttl">擔任專案助理</span></div></li>
+<li><span class="lg"><img src="images/單位logo/卡米爾股份有限公司.svg" alt="卡米爾股份有限公司 logo" loading="lazy"></span><div class="what"><span class="org">卡米爾股份有限公司</span><span class="ttl">擔任職人專案助理</span></div></li>
+<li><span class="lg"><img src="images/單位logo/安心食品服務股份有限公司.svg" alt="安心食品服務股份有限公司 logo" loading="lazy"></span><div class="what"><span class="org">安心食品服務股份有限公司</span><span class="ttl">擔任店副理</span></div></li>
+<li><span class="lg"><img src="images/單位logo/私立淡江大學.png" alt="私立淡江大學 logo" loading="lazy"></span><div class="what"><span class="org">私立淡江大學</span><span class="ttl">國際企業系畢業</span></div></li>
     </ul>
   </section>
 

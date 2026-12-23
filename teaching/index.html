@@ -120,6 +120,10 @@
   .list li { background: var(--surface); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; display: flex; flex-direction: column; }
   .org { font-weight: 700; }
   .list .org { font-size: .85rem; color: var(--primary); font-weight: 500; }
+  .list.career li { flex-direction: row; align-items: center; gap: 14px; }
+  .list.career .what { display: flex; flex-direction: column; min-width: 0; }
+  .list.career .lg { flex: 0 0 96px; height: 44px; display: flex; align-items: center; justify-content: center; }
+  .list.career .lg img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
 
   .tfilter { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
   .tfilter::-webkit-scrollbar { display: none; }
