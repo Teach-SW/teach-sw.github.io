@@ -587,7 +587,7 @@
           return String(b.post_date || '').localeCompare(String(a.post_date || ''));
         });
         var courses = posts.filter(function (p) { return p.type === '課程' && p.image; }).sort(function (a, b) {
-          return String(b.event_date || b.post_date || '').localeCompare(String(a.event_date || a.post_date || ''));
+          return String(b.post_date || '').localeCompare(String(a.post_date || ''));
         });
         try { showHighlights(courses.slice(0, 1)); } catch (err) {}
         try { showNews(posts.slice(0, 3)); } catch (err) {}
